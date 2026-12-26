@@ -1,0 +1,56 @@
+{
+  "created_utc": "2026-12-26T15:24:56.494981+00:00",
+  "dev": [
+    "01744_02768_04048",
+    "01744_02512_05072",
+    "01744_02512_02768",
+    "01744_02000_04304",
+    "01744_02256_04816"
+  ],
+  "holdout": [
+    "00064_02664_04304",
+    "00768_02152_03536",
+    "01024_02152_04304",
+    "02256_02512_04816",
+    "02256_02000_02000",
+    "07376_03024_04048",
+    "07632_03024_04304",
+    "08400_04304_03024",
+    "08656_04304_04048",
+    "09168_02512_02768",
+    "10192_04048_03536",
+    "10192_03024_02768",
+    "10192_04560_03792",
+    "10448_02512_02512",
+    "10448_04048_03280"
+  ],
+  "sha": {
+    "evaluate.py": "22d22b7ac814bf3953af9091c064a202976ea91a167369d3f61a9af98be17ce3",
+    "section.py": "5102d102053eb0914d3ffa4267c817431c65a524f6f2298aab2f18c45ac8e81d",
+    "fetch.py": "7ccae0484efe331846174ed07898bc29ff675c24b4e3d6bed53b38d15ee248ba",
+    "refine.py": "eedef1c04a51df8382f57f3944c33b4a5543fde49c29824c0dcc461ad1d113a8",
+    "bridge.py": "dba188168b9141f728f5a25349ee2127532ee63b72811beed5e5d9f018526d19",
+    "dev-metrics.json": "a4a09d89a52042cba3b2bada9f08066b19b61408cc2a256bf849e78d99b3ffcd",
+    "dev-hash.json": "53d109f883c7f9412abaf27be0ba0afe91da80db2a3587316838f63d32505f3d",
+    "holdout-hash.json": "2b66597a2b5d8e1b042dd06a40edcc2f6341c9f008365ce744a6c06dde5dc38c",
+    "subset.json": "1336161cfe256384755b20ed3ceb3d6abac5463ac229a975c7638831bfd1a28e",
+    "protocol-initial.json": "147b9c09f0e4663cbf2732c8b9ba7891b32368627f010af48d7b8f56b49e588e",
+    "initial-reader.txt": "49da5a2d23af0a3a7f020eaf4671b8ae8823580676e216cecb76bddc32b7af58"
+  },
+  "task": "Bridge 28 or 56 hidden centerline annotations between two known 12-column flanks. Intact 2D CT only.",
+  "units": "Within each cube average window scores, then average all scorable cubes equally, also separately by gap size. Windows can overlap. No independence or significance claim.",
+  "methods": [
+    "line",
+    "hermite",
+    "brightness",
+    "profile",
+    "ridge",
+    "restore"
+  ],
+  "primary": "Mean absolute row error (pixels) and fraction of windows touching a wrong nonzero instance at least once after nearest-even rounding. Compare restore to brightness first. Report ridge as stronger ablation even if it wins.",
+  "interpretation": "Only claim joint improvement if both lower than brightness. Display deterioration, review load and unsampled cubes. No post-selection or hidden retuning.",
+  "reader_update": {
+    "time": "2026-12-26T15:25:22.679230+00:00",
+    "change": "Initial reader raised KeyError uint8 before producing any holdout summary. Added alternate uint8 / unsigned short type names only. No model, sampling, metrics or dataset changes."
+  }
+}
