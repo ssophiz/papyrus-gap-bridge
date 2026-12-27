@@ -2,6 +2,22 @@
 
 Suggest a centerline between two short marks on the same papyrus sheet in a CT section. The scan stays intact. The missing part is the annotation.
 
+**[Download the interactive example](https://github.com/ssophiz/papyrus-gap-bridge/raw/refs/heads/main/Papyrus-One-Point.html)** · [Local input guide](ONE_POINT.md) · [Measurements](#results-on-pherc-paris-4) · [Original December submission](https://github.com/ssophiz/papyrus-gap-bridge/tree/439ba608299a8030694d2214bbe79f073069725f)
+
+Open the downloaded HTML in a browser. It contains only synthetic examples and runs offline.
+
+1. Start with **Crowded layers**. Clear the sample mark and turn on **Show reference** to find the jump.
+2. Click the second image on the intended sheet, or use **Try sample mark**. The solver updates the entire path with one constraint.
+3. Select **Test ±1 px** to see where a one-pixel marking error could move the path. Inspect that region before saving a CSV. Either alternative can be wrong.
+
+## What changes with one more mark?
+
+On 434 further gaps from 12 separate regions of the same scroll, we simulated supplying one accurate row at a suggested column. Mean row error away from the marks fell from **0.63500 to 0.59066 px**. Marking the midpoint instead gave **0.59731 px**. Our suggestion corrected three wrong-layer contacts but introduced one. At the longer span, the total number of contacts stayed at five.
+
+These are reference marks from labels. We did not time human annotators. On the earlier 554 paths the midpoint did better than the suggestion. [See the paired trial, including the shifted marks and failures](ONE_POINT.md).
+
+## Automatic tracing
+
 A narrow dark seam or a brighter neighbor can pull a trace onto the next sheet. This tool gives an annotator a half-pixel proposal, a second path for comparison and a list of columns to inspect. It reads a window from an NPY array or a local Zarr array, including an individual OME-Zarr level. It writes a new CSV and leaves the source untouched.
 
 ![Synthetic bend with known flanks, hidden trajectory and two estimates](example.svg)
@@ -66,6 +82,8 @@ Five 256³ cubes supplied 202 development windows. After selecting the settings,
 
 Against the prespecified brightness comparison, the combined path reduced mean absolute row error by 9.45% and had lower error on 10 of 15 cubes. Against the ridge-only path it had lower error on 12 cubes. The straight line touched zero other labeled instances but often passed outside the intended sheet into background. The last column counts windows directly. Its ratio to 554 can differ from the equal-cube rate.
 
+![Difference in centerline error over all 15 test cubes. Ten improved and five worsened.](regions.svg)
+
 | Missing columns | Windows | Brightness MAE | Combined MAE | Other-instance paths, brightness → combined |
 |---|---:|---:|---:|---:|
 | 28 | 311 | 0.9113 | 0.7888 | 3 → 0 |
@@ -85,6 +103,17 @@ python -B check_paths.py both
 ```
 
 Use one clean checkout per full rerun. Results and inputs stay local and are ignored by Git. The independent checker reads masks with separate array indexing, verifies non-overlap, reconstructs selection and recomputes all path scores. [Aggregate values](aggregate.json) include both gap sizes. The [protocol record](frozen.json) documents a reader-only change for two equivalent NRRD type names after the first load failed. The estimator and scoring code stayed fixed. The summary check uses tolerances that may expose numerical differences on another platform.
+
+## Inspect the failures locally
+
+After the original reproduction steps above, create a private side-by-side viewer. It checks 554 paths for each of the six methods and lets you compare them on the same CT windows. Select **Unflagged crossing** first to see the contact the automatic review flags missed. Then inspect the other contacts and the full set.
+
+```sh
+python -B study_view.py private-study.html
+python -B plot_cubes.py my-regions.svg
+```
+
+**Keep private-study.html on your own computer.** It embeds CT pixels, masks and trace coordinates. Open it locally. Choose a new filename for every run. Only the chart aggregates are suitable for sharing here. With Node.js 22 or later, run `node check-study-view.cjs private-study.html` to check all cases and filters and `node check-editor.cjs` to check the synthetic review controls.
 
 ## Authorship and license
 

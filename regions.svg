@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="388" viewBox="0 0 960 388" role="img">
+<title>Change in mean absolute row error for all 15 holdout cubes</title>
+<desc>Ten cubes improved, five worsened. Overall error fell 9.45 percent. Data from EduceLab-Scrolls via Vesuvius Challenge.</desc>
+<rect width="960" height="388" rx="10" fill="#f3f2e9"/>
+<g font-family="Arial, sans-serif" fill="#153936">
+<text x="35" y="38" font-size="15" font-weight="700" text-anchor="start" fill="#153936">SCROLL 1    /    554 HELD-OUT PATHS</text>
+<text x="35" y="80" font-size="30" font-weight="700" text-anchor="start" fill="#153936">The bridge reduced error in 10 of 15 regions</text>
+<text x="35" y="110" font-size="18" font-weight="400" text-anchor="start" fill="#153936">One bar per cube, ordered by reduction in mean absolute row error (pixels).</text>
+<path d="M34 268 H926" stroke="#718981"/>
+<rect x="43" y="158.31" width="36" height="109.69" fill="#06766a"/>
+<text x="61" y="149.31" font-size="14" font-weight="700" text-anchor="middle" fill="#06766a">+0.422</text>
+<rect x="103" y="202.6" width="36" height="65.4" fill="#06766a"/>
+<text x="121" y="193.6" font-size="14" font-weight="700" text-anchor="middle" fill="#06766a">+0.252</text>
+<rect x="163" y="204.49" width="36" height="63.51" fill="#06766a"/>
+<text x="181" y="195.49" font-size="14" font-weight="700" text-anchor="middle" fill="#06766a">+0.244</text>
+<rect x="223" y="213.17" width="36" height="54.83" fill="#06766a"/>
+<text x="241" y="204.17" font-size="14" font-weight="700" text-anchor="middle" fill="#06766a">+0.211</text>
+<rect x="283" y="215.56" width="36" height="52.44" fill="#06766a"/>
+<text x="301" y="206.56" font-size="14" font-weight="700" text-anchor="middle" fill="#06766a">+0.202</text>
+<rect x="343" y="233.27" width="36" height="34.73" fill="#06766a"/>
+<text x="361" y="224.27" font-size="14" font-weight="700" text-anchor="middle" fill="#06766a">+0.134</text>
+<rect x="403" y="256.34" width="36" height="11.66" fill="#06766a"/>
+<text x="421" y="247.34" font-size="14" font-weight="700" text-anchor="middle" fill="#06766a">+0.045</text>
+<rect x="463" y="259.49" width="36" height="8.51" fill="#06766a"/>
+<text x="481" y="250.49" font-size="14" font-weight="700" text-anchor="middle" fill="#06766a">+0.033</text>
+<rect x="523" y="262.3" width="36" height="5.7" fill="#06766a"/>
+<text x="541" y="253.3" font-size="14" font-weight="700" text-anchor="middle" fill="#06766a">+0.022</text>
+<rect x="583" y="267.44" width="36" height="0.56" fill="#06766a"/>
+<text x="601" y="258.44" font-size="14" font-weight="700" text-anchor="middle" fill="#06766a">+0.002</text>
+<rect x="643" y="268" width="36" height="4.7" fill="#ad4623"/>
+<text x="661" y="291.7" font-size="14" font-weight="700" text-anchor="middle" fill="#ad4623">-0.018</text>
+<rect x="703" y="268" width="36" height="5.59" fill="#ad4623"/>
+<text x="721" y="292.59" font-size="14" font-weight="700" text-anchor="middle" fill="#ad4623">-0.021</text>
+<rect x="763" y="268" width="36" height="13.25" fill="#ad4623"/>
+<text x="781" y="300.25" font-size="14" font-weight="700" text-anchor="middle" fill="#ad4623">-0.051</text>
+<rect x="823" y="268" width="36" height="18.0" fill="#ad4623"/>
+<text x="841" y="305.0" font-size="14" font-weight="700" text-anchor="middle" fill="#ad4623">-0.069</text>
+<rect x="883" y="268" width="36" height="27.86" fill="#ad4623"/>
+<text x="901" y="314.86" font-size="14" font-weight="700" text-anchor="middle" fill="#ad4623">-0.107</text>
+<text x="35" y="346" font-size="17" font-weight="700" text-anchor="start" fill="#153936">Positive values favor the combined path. Negative values favor brightness alone.</text>
+<text x="35" y="372" font-size="15" font-weight="400" text-anchor="start" fill="#46625f">Each cube has equal weight. Data from EduceLab-Scrolls via the Vesuvius Challenge.</text>
+</g></svg>

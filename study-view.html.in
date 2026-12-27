@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Papyrus Gap Bridge | Scroll 1 holdout</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f0e7;color:#193836;font:15px/1.65 "Malgun Gothic",sans-serif;overflow-wrap:anywhere}
+main{max-width:1168px;margin:auto;padding:25px clamp(14px,4vw,46px)}a{color:#1f5e57}header,nav,.row,.deck,.controls,.legend,.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}header{border-top:4px solid #193836;padding-top:10px;font:600 12px/1.4 Consolas,monospace;letter-spacing:.09em}h1{font:700 clamp(31px,5vw,50px)/1.3 Georgia,"Batang",serif;letter-spacing:-.05em;margin:18px 0 6px}
+p{margin:4px 0 13px}small,footer{font-size:13px;color:#476460}.strip{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:#e7e6db;margin:16px 0 20px;border-top:1px solid #a1ada2;border-bottom:1px solid #a1ada2}
+.strip>div{padding:10px 16px}.strip strong{display:block;font:600 22px/1.55 Georgia,"Malgun Gothic",serif;font-variant-numeric:tabular-nums}
+label,select,button,input{font:inherit;color:inherit}
+select,button{padding:7px 11px;border:1px solid #889d93;background:#faf9f4;border-radius:4px;font-size:14px;max-width:100%}button:hover,select:hover{background:#e3ebe4}button{cursor:pointer}input{accent-color:#006451;vertical-align:middle}input[type=range]{min-width:100px;flex:1;width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a15107;outline-offset:3px}
+nav{align-items:end}.row{justify-content:start;gap:7px}.row>label{font-size:14px}.row label select{display:block}output{font-variant-numeric:tabular-nums;font-size:14px}
+.deck{display:grid;grid-template-columns:1fr 1fr;background:#112b29;padding:14px;gap:14px;margin:12px 0 0;border-radius:6px 6px 0 0}
+figure{min-width:0;margin:0}canvas{display:block;width:100%;aspect-ratio:1.79;cursor:crosshair;background:#0d191b}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;color:#fff;font-size:14px;padding:0 0 8px}
+.legend,.controls{gap:13px;justify-content:start;font-size:13px}.legend{padding:11px 14px 14px;color:#f8faf2;background:#112b29;border-radius:0 0 6px 6px}.legend span:before{content:'';display:inline-block;width:15px;height:3px;vertical-align:middle;margin-right:6px;background:var(--paint)}
+.controls{padding:8px 0 11px;justify-content:space-between;border-bottom:1px solid #afbeb3}
+#case{font:13px/1.5 Consolas,monospace;word-break:break-all}.em{font-weight:bold;color:#884019}#note{font-size:16px;margin:12px 0 3px}details{padding:10px 0}summary{cursor:pointer;font-weight:bold}summary:hover{color:#157e69}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #c7cec5;padding:6px}th:first-child,td:first-child{text-align:left}tr:last-child td{font-weight:bold}footer{margin-top:24px;border-top:1px solid #80978e;padding:12px 0}#readout{margin-left:auto;font:12px/1.6 Consolas,monospace;color:#ccddda}
+@media(max-width:720px){.deck{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.row>label{min-width:0}.strip>div{padding:7px 10px}.strip strong{font-size:19px}figcaption{font-size:12px}main{padding-top:12px}table{font-size:12px}td,th{padding:3px}#readout{margin:0}}
+</style></head>
+<body><main>
+<header><span>SCROLL 01 &nbsp; / &nbsp; PHERC. PARIS. 4</span><span>PRIVATE · OFFLINE RESEARCH</span></header>
+<h1>Can a trace stay on one sheet?</h1>
+<p>The CT is intact. Only the middle annotation is hidden. Compare six ways to connect two 12-column traces across the gap. Use the arrow keys to move between cases.</p>
+<section class="strip" aria-label="Full test set">
+<div><small>Mean absolute error</small><strong>0.916 → 0.829 px</strong></div><div><small>Paths touching another layer</small><strong>12 → 5</strong></div><div><small>Flagged paths</small><strong>238 / 554</strong></div><div><small>Test cubes</small><strong>15</strong></div>
+</section>
+<nav aria-label="Choose a case">
+<div class="row">
+<label>Cases<select id="filter"><option value="all">All paths</option><option value="fixed">Crossing avoided vs brightness</option><option value="fail">Proposal touches another layer</option><option value="miss">Unflagged crossing</option><option value="worse">Higher error than brightness</option><option value="28">Short gaps · 28 columns</option><option value="56">Long gaps · 56 columns</option></select></label>
+<label>Left panel<select id="method"><option value="brightness">Brightness</option><option value="line">Straight line</option><option value="hermite">Cubic Hermite</option><option value="profile">Profile matching</option><option value="ridge">Ridge</option></select></label>
+</div><div class="row"><button type="button" id="prev" aria-label="Previous case">← Prev</button><output id="number"></output><button type="button" id="next" aria-label="Next case">Next →</button></div></nav>
+<div class="row"><input type="range" id="pos" aria-label="Case number" min="0" value="0" step="1"></div>
+<div class="deck">
+<figure><figcaption><b id="methodName"></b><span id="before"></span></figcaption><canvas id="first" width="1080" height="604" aria-label="Comparison path on the CT slice"></canvas></figure>
+<figure><figcaption><b>Combined proposal</b><span id="after"></span></figcaption><canvas id="second" width="1080" height="604" aria-label="Proposed path on the CT slice"></canvas></figure>
+</div>
+<div class="legend"><span style="--paint:#efefee">Known flanks</span><span style="--paint:#ffb449">Baseline</span><span style="--paint:#37efbd">Proposal</span><span style="--paint:#c6abff">Reference</span><span style="--paint:#fe4464">Other layer</span><output id="readout">Hover over a gap to inspect it</output></div>
+<div class="controls"><label><input id="lines" type="checkbox" checked> Traces</label><label><input id="truth" type="checkbox" checked> Reference centerline</label><label><input id="surface" type="checkbox"> Target mask</label><label><input id="review" type="checkbox" checked> Review flags</label><button id="reset">Reset</button></div>
+<p id="note" role="status"></p><div id="case"></div>
+<small>Ticks below the right image mark columns for review. Both panels use the same local 1st–99th percentile intensity range. The summary above always compares brightness with the combined proposal over the full test set.</small>
+<details><summary>All 554 paths · methods and limitations</summary>
+<table><thead><tr><th>Method</th><th>MAE</th><th>On target</th><th>Paths touching another layer</th></tr></thead><tbody id="allResults"></tbody></table>
+<p>The test uses five slices per cube and selects contiguous labeled runs. Some 28- and 56-column windows overlap. Average error and on-target fractions weight the 15 cubes equally. The final column counts individual paths. A contact means at least one sampled point landed on a different nonzero instance label.</p>
+<p>A straight line can miss the target by crossing background. All five proposal paths touching a different labeled instance occurred in 56-column gaps. One of the 316 unflagged paths also touched a different layer. Inspect every proposed path before accepting it.</p>
+</details>
+<footer>Data from EduceLab-Scrolls, EduceLab / University of Kentucky, Vesuvius Challenge, Scroll 1, instance-labels-harmonized (2024-10). <a href="https://scrollprize.org/data_datasets">Dataset</a> · <a href="https://doi.org/10.48550/arXiv.2304.02084">Parsons et al., 2023</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a><br>These cropped CT and label windows have adjusted contrast and calculated overlays. The task evaluates trace completion only. No ink detection or recovery of missing tissue is implied. Keep this page on a private local disk.</footer>
+</main>
+<script id="records" type="application/json">__TABLE__</script>
+<script>
+'use strict';
+const E=id=>document.getElementById(id), rows=JSON.parse(E('records').textContent);
+const views=['first','second'], tests={
+all:r=>true,fixed:r=>r.metrics.brightness.any_other&&!r.metrics.restore.any_other,fail:r=>r.metrics.restore.any_other,
+miss:r=>r.metrics.restore.any_other&&!r.review.some(Boolean),worse:r=>r.metrics.restore.mae>r.metrics.brightness.mae,
+28:r=>r.w===52,56:r=>r.w===80};
+const names={line:'Straight line',hermite:'Cubic Hermite',brightness:'Brightness',profile:'Profile matching',ridge:'Ridge',restore:'Combined proposal'};
+const mean=a=>a.reduce((v,x)=>v+x,0)/a.length;
+const byCube=Array.from(new Set(rows.map(r=>r.cube)),s=>rows.filter(r=>r.cube===s));
+for(const k of Object.keys(names)){
+ const m=key=>mean(byCube.map(c=>mean(c.map(r=>r.metrics[k][key]))));
+ const tr=document.createElement('tr');
+ for(const v of [names[k],m('mae').toFixed(4)+' px',(m('on')*100).toFixed(2)+'%',rows.filter(r=>r.metrics[k].any_other).length]){
+  const td=document.createElement('td');td.textContent=v;tr.append(td);
+ }
+ E('allResults').append(tr);
+}
+let list=rows,index=0,cursor=-1;
+const arr=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const even=x=>x%1===.5?2*Math.round((x-.5)/2):Math.round(x);
+function chart(which,k,r){
+ const c=E(which),g=c.getContext('2d'),w=r.w,h=r.h,n=w-24,px=arr(r.pixels),mask=arr(r.mask);
+ const scale=Math.min((c.width-20)/w,(c.height-28)/h),ox=(c.width-scale*w)/2,oy=(c.height-scale*h)/2;
+ c.geom={scale,ox};const X=x=>ox+scale*(x+.5),Y=y=>oy+scale*(y-r.top+.5);
+ const b=document.createElement('canvas');b.width=w;b.height=h;
+ const bg=b.getContext('2d'),data=bg.createImageData(w,h);
+ for(let i=0;i<px.length;i++){
+   let t=px[i],mark=E('surface').checked&&mask[i]===2;
+   data.data.set(mark?[t*.7+45,t*.6+18,t*.6+102,255]:[t,t,t,255],i*4);
+ }
+ bg.putImageData(data,0,0);g.fillStyle='#0d191b';g.fillRect(0,0,c.width,c.height);
+ g.drawImage(b,ox,oy,w*scale,h*scale);
+ g.fillStyle='rgba(3,20,18,.28)';for(let x of [0,w-12])g.fillRect(ox+x*scale,oy,12*scale,h*scale);
+ const path=(a,j,color,dash=false)=>{
+   g.beginPath();a.forEach((v,i)=>i?g.lineTo(X(i+j),Y(v)):g.moveTo(X(j),Y(v)));
+   g.setLineDash(dash?[10,8]:[]);g.lineWidth=7;g.strokeStyle='#0015129c';g.stroke();
+   g.lineWidth=3.8;g.strokeStyle=color;g.stroke();g.setLineDash([]);
+ };
+ if(E('truth').checked)path(r.flank.slice(11,-11),11,'#c6abff',true);
+ if(E('lines').checked){
+   path(r.flank.slice(0,12),0,'#efefee');path(r.flank.slice(-12),w-12,'#efefee');
+   path([r.flank[11],...r.paths[k],r.flank[w-12]],11,k==='restore'?'#37efbd':'#ffb449');
+   r.paths[k].forEach((v,j)=>{
+     if(mask[(even(v)-r.top)*w+12+j]===1){
+       g.fillStyle='#fe4464';g.beginPath();g.arc(X(12+j),Y(v),5,0,2*Math.PI);g.fill();
+     }
+   });
+ }
+ if(k==='restore'&&E('review').checked){
+   g.fillStyle='#ffce76';r.review.forEach((v,j)=>{if(v)g.fillRect(X(j+12)-2,oy+scale*h+3,4,8)});
+ }
+ if(cursor>=12&&cursor<w-12){g.fillStyle='#fafbd5b0';g.fillRect(X(cursor)-1,oy,2,h*scale)}
+}
+function show(){
+ const r=list[index],k=E('method').value;
+ if(!r)return;
+ E('pos').value=index;E('number').textContent=(index+1)+' / '+list.length;
+ E('methodName').textContent=names[k];
+ const metric=m=>m.mae.toFixed(2)+' px · '+(m.any_other?'Other layer':m.clean?'On target':'Off target');
+ E('before').textContent=metric(r.metrics[k]);E('after').textContent=metric(r.metrics.restore);
+ let j=cursor-12;E('readout').textContent=j>=0&&j<r.w-24?'Column '+(j+1)+' · reference '+r.flank[cursor].toFixed(1)+' / proposal '+r.paths.restore[j].toFixed(1):'Hover over a gap to inspect it';
+ const warning=r.metrics.restore.any_other,review=r.review.filter(Boolean).length;
+ E('note').className=warning?'em':'';
+ E('note').textContent=(warning?(review?'Crossing on a flagged path.':'Crossing on an unflagged path.'):'No contact with another labeled layer.')+' Review flags on '+review+' of '+(r.w-24)+' gap columns.';
+ const part=r.i.split('_');
+ E('case').textContent=part.slice(0,3).join('_')+'  ·  slice '+part[3]+'  ·  '+(part[4]==='1'?'transposed':'original axes')+'  ·  center column '+part[5]+'  ·  layer '+part[7];
+ chart('first',k,r);chart('second','restore',r);
+}
+function move(i){cursor=-1;index=(list.length+i)%list.length;show()}
+function start(){list=rows.filter(tests[E('filter').value]);E('pos').max=list.length-1;move(0)}
+E('filter').onchange=start;E('prev').onclick=()=>move(index-1);E('next').onclick=()=>move(index+1);
+E('pos').oninput=()=>move(Number(E('pos').value));
+for(let id of ['method','lines','truth','surface','review'])E(id).onchange=show;
+E('reset').onclick=()=>{E('filter').value='all';E('method').value='brightness';for(let id of ['lines','truth','surface','review'])E(id).checked=id!=='surface';start()};
+for(let id of views){
+ const c=E(id);c.onpointermove=e=>{
+  const p=c.getBoundingClientRect(),i=Math.floor(((e.clientX-p.left)*c.width/p.width-c.geom.ox)/c.geom.scale);
+  if(i!==cursor){cursor=i;show()}
+ };c.onpointerleave=()=>{cursor=-1;show()}
+}
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')move(index-1);if(e.key==='ArrowRight')move(index+1)});
+start();
+</script>
+</body></html>

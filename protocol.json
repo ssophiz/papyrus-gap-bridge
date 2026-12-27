@@ -1,0 +1,30 @@
+{
+  "sha256": {
+    "pin.py": "ec04929cf106a0eec04f3e5370a5651897927ef39f18f458ba421ff03030c152",
+    "trial.py": "9e52d386adfe7150f9b3f60c9e9d78c34dc2e852c41b2a4f1bfd1872b9abe70e",
+    "bridge.py": "dba188168b9141f728f5a25349ee2127532ee63b72811beed5e5d9f018526d19",
+    "refine.py": "eedef1c04a51df8382f57f3944c33b4a5543fde49c29824c0dcc461ad1d113a8",
+    "evaluate.py": "22d22b7ac814bf3953af9091c064a202976ea91a167369d3f61a9af98be17ce3",
+    "section.py": "5102d102053eb0914d3ffa4267c817431c65a524f6f2298aab2f18c45ac8e81d",
+    "fetch.py": "7ccae0484efe331846174ed07898bc29ff675c24b4e3d6bed53b38d15ee248ba"
+  },
+  "new_cubes": [
+    "10192_03792_05072",
+    "10192_03024_03280",
+    "10192_04304_03280",
+    "10192_04048_02512",
+    "10192_03024_05072",
+    "10192_03792_03792",
+    "07376_03024_04304",
+    "10192_04048_04560",
+    "01744_02000_04816",
+    "10192_03536_03536",
+    "02000_02512_02256",
+    "10192_03280_03536"
+  ],
+  "created_utc": "2026-12-26T17:56:05Z",
+  "scope": "12 new disjoint cubes from the same scroll. Selection uses only archived member names and geometric non-overlap.",
+  "primary": "Equal weight per cube, mean absolute row error, omitting both potential pin columns and two neighbors on either side for all methods.",
+  "secondary": "Any contact with another label across the FULL gap. Compare exact midpoint, suggested, and suggested with plus/minus one row. Rejected marks keep original.",
+  "note": "Simulated annotation, not user time or full-scroll legibility. Previous development and holdout results are retrospective."
+}

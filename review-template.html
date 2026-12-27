@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Papyrus Gap Bridge · One-point review</title>
+<style>
+*{box-sizing:border-box}html{background:#f3f0e7;color:#163b36;font:16px/1.58 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+body,h1,p,figure{margin:0}main{width:min(1210px,94%);margin:auto;padding:22px 0 30px}
+header,nav,.actions,.readouts,figcaption,.key,.tools,.end{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,nav,figcaption,.actions,.end{justify-content:space-between}
+header{border-top:4px solid;padding:14px 0 9px}header svg{width:42px;height:40px}
+h1{font:normal clamp(25px,3.2vw,39px)/1.15 Georgia,serif;letter-spacing:-.025em}
+header>div,.tools{display:flex;align-items:center;gap:10px}
+button,select,input{color:inherit;font:inherit}button,select{background:#fbfaf5;padding:8px 14px;min-height:42px;border:1px solid #98aba0;border-radius:5px;cursor:pointer;font-size:14px;font-weight:600}
+button:hover,select:hover{background:#e2ece4;border-color:#306a58}button:disabled{opacity:.55;cursor:default}
+button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #db733a;outline-offset:3px}
+button.primary{background:#155247;color:#fff;border-color:#155247}button.primary:hover{background:#256855}
+header button{padding:5px 10px;min-height:36px;background:none}
+p{color:#47645f;max-width:80ch}nav{border-top:1px solid #b0bfb5;padding:15px 0;margin-top:18px}
+.deck{background:#102e2c;color:#f5f3e7;padding:16px 18px 12px;display:grid;grid-template-columns:1fr 1fr;gap:18px;border-radius:6px 6px 0 0}
+figure{min-width:0}figcaption{font-size:19px;margin-bottom:10px;gap:6px}
+figcaption output{font-size:14px;color:#c7ddd4}
+canvas{display:block;width:100%;aspect-ratio:1.75;background:#071c1e;touch-action:manipulation}#after{cursor:crosshair}
+.key{font-size:13px;gap:16px;color:#e6f0e9;background:#102e2c;padding:4px 18px 15px;border-radius:0 0 6px 6px}
+.key span{display:inline-flex;align-items:center;gap:6px}.key span:before{content:"";display:inline-block;width:19px;border-top:3px solid var(--c)}
+.key span.dash:before{border-top-style:dashed}.key label:first-of-type{margin-left:auto}
+label{font-size:14px;cursor:pointer}input[type=checkbox]{accent-color:#68dcbd;vertical-align:middle;width:16px;height:16px}
+input[type=range]{display:block;margin:3px 0 0;width:100%;accent-color:#136250}
+.readouts{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:32px;padding:18px 2px;border-bottom:1px solid #b1beb4}
+.readouts output{float:right;font-weight:700;font-size:18px}.readouts p{font-size:14px;min-height:45px}.actions{padding:14px 0}
+.actions strong{font-size:15px}.end{border-top:1px solid #afbeb3;padding-top:10px;font-size:13px;color:#4a635d}
+details{padding:5px 0 14px;font-size:14px}summary{cursor:pointer;font-weight:600}details p{margin-top:7px}
+[hidden]{display:none!important}#status{color:#77401d}.key input:focus-visible{outline-color:#ffc682}::selection{background:#f1d9ab}
+@media(max-width:740px){main{padding:12px 0;width:94%}header svg{width:29px}header>div{gap:7px}h1{font-size:24px}.deck{grid-template-columns:1fr;gap:13px;padding:12px}.readouts{grid-template-columns:1fr 1fr;gap:12px}.readouts p{grid-column:1/-1;min-height:0}.key{gap:8px 12px;padding:5px 12px 12px}.key label:first-of-type{margin-left:0}nav{margin-top:12px;padding:10px 0}body{font-size:14px}figcaption{font-size:14px;margin-bottom:5px}button,select{padding:8px 10px}.actions{gap:9px}}
+@media(max-width:370px){header svg{display:none}.tools{gap:5px}header h1{font-size:21px}.readouts{grid-template-columns:1fr}}
+.probe{padding:13px 15px;background:#dce9df;border-left:3px solid #136250;margin-bottom:14px}
+.probe>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.probe p{font-size:14px;margin-top:5px;max-width:96ch}.probe button{font-size:13px;min-height:36px}
+#probeResult{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.probe{padding:9px}.probe>div{gap:6px}.probe strong{width:100%}}
+</style></head>
+<body><main>
+<header><div>
+<svg viewBox="0 0 48 44" fill="none" stroke="#155247" stroke-width="2.7" stroke-linecap="round" aria-hidden="true"><path d="M3 13Q17 2 28 12T45 10M3 22Q17 11 28 21T45 19M3 31Q17 20 28 30T45 28M3 39Q17 28 28 38T45 36"/><circle cx="25" cy="18.5" r="4" stroke="#f3f0e7" fill="#a74a1f"/></svg>
+<h1>Papyrus Gap Bridge</h1></div><button id="lang">한국어</button></header>
+<p id="intro"></p>
+<nav aria-label="Review"><div class="tools"><select id="case" aria-label="Synthetic scene"></select><strong id="type"></strong></div>
+<div class="tools"><button id="show"></button><button id="undo"></button><button id="save" class="primary"></button></div></nav>
+<section class="deck">
+<figure><figcaption><strong id="left"></strong><output id="metric1"></output></figcaption><canvas id="before"></canvas></figure>
+<figure><figcaption><strong id="right"></strong><output id="metric2"></output></figcaption><canvas id="after" tabindex="0"></canvas></figure>
+</section>
+<div class="key">
+<span style="--c:#f7f2ce" id="k0"></span><span style="--c:#ffb06a" id="k1"></span><span style="--c:#57f2d2" id="k2"></span>
+<span style="--c:#f2e2ff" class="dash" id="k3"></span>
+<label id="gt"><input type="checkbox" id="truth"><b id="t1"></b></label>
+<label><input type="checkbox" id="hide"><b id="t2"></b></label>
+<label><input type="checkbox" id="full"><b id="t3"></b></label></div>
+<div class="readouts">
+<label for="x"><output for="x" id="xval"></output><span id="xlab"></span><input type="range" aria-labelledby="xlab" id="x" step="1" min="0"></label>
+<label for="y"><output for="y" id="yval"></output><span id="ylab"></span><input type="range" aria-labelledby="ylab" id="y" step="0.5"></label>
+<p id="hint"></p></div>
+<div class="actions"><strong role="status" id="status"></strong><button id="suggest"></button></div>
+<section class="probe" aria-labelledby="probeLabel">
+<div><strong id="probeLabel"></strong><button id="probe"></button><button id="jump" hidden></button></div>
+<p id="probeResult" role="status"></p></section>
+<details><summary id="info"></summary><p id="note"></p><p id="credit"></p></details>
+<div class="end"><span id="privacy"></span><span id="meta"></span></div>
+</main>
+<script>
+__CORE_JS__
+</script>
+<script>
+"use strict";
+const data=__MODEL_DATA__;
+const $=k=>document.getElementById(k), sim=!!data[0].truth;
+let ko=/^ko/i.test(navigator.language),d,j,y,placed,path,view,scan,alertKey="",pointer=null;
+const tr=(a,b)=>ko?a:b,put=(k,a,b)=>$(k).textContent=tr(a,b);
+const names={crowded:["겹친 층","Crowded layers"],occluded:["흐려진 구간","Occlusion"],smooth:["완만한 굴곡","Shallow bend"],bend:["급격한 굴곡","Sharp bend"]};
+function words(){
+ document.documentElement.lang=ko?"ko":"en";$("lang").textContent=tr("English","한국어");
+ put("intro","밝기가 비슷한 옆 층으로 선이 벗어나면 보정 화면에서 원래 층의 중심을 한 번 찍으세요. 양쪽 표식을 고정하고 경로를 다시 계산합니다.","If the line drifts to a neighboring sheet, mark the correct layer in the second view. Both flanks stay fixed as the path is recomputed.");
+ put("type",sim?"합성 예제":"비공개 단면",sim?"Synthetic example":"Private section");
+ put("left","자동 경로","Automatic path");put("right","한 점 보정","One-point correction");
+ put("show","예시 점 적용","Try sample mark");put("undo","표시 지우기","Clear mark");put("save","CSV 저장","Save CSV");
+ put("k0","양쪽 표식","Known flanks");put("k1","자동","Automatic");put("k2","보정","Adjusted");
+ put("k3","추천 열","Suggested column");put("t1","실제 중심선","Show reference");put("t2","선 숨기기","Hide paths");put("t3","전체 높이","Full height");
+ put("xlab","열","Column");put("ylab","행","Row");put("suggest","추천 열로 이동","Go to suggestion");
+ put("info","측정 방법과 주의점","How to read this view");
+ if(sim){
+  put("note","예제는 보정 효과를 살펴보도록 고른 인공 신호입니다. 표시한 열까지 포함한 전체 빈 구간에서 기준선과의 평균 절대 행 오차를 표시합니다. 실제 자료의 연구 시험과 계산 범위가 다릅니다.","These artificial examples illustrate corrections. The error here is the mean absolute row difference over the entire gap, including the marked column. The scroll experiment excludes both candidate locations and their neighbors.");
+  put("credit","밝은 점선은 시뮬레이션의 기준선입니다. 예시 점 적용 시에만 이 기준선으로 점의 위치를 정합니다. 수동 보정은 오차를 늘릴 수도 있습니다.","The dashed white reference comes from the generator. Only the sample action uses it to place a mark. A manual adjustment can make the fit worse.");
+ }else{
+  put("note","문제 영역에서는 다른 층으로 잘못 이동할 수 있습니다. 경로 전체를 확인한 후 사용하세요. CSV에는 단면의 원래 배열 좌표와 수동 표시 여부가 들어 있습니다.","The trace can still cross sheets. Check every point before using it. CSV columns follow the original array axes and record the manually constrained row.");
+  put("credit","원본 창과 계산 비용이 이 HTML에 포함됩니다. 저장 및 공유 시 자료의 사용 조건을 지키세요.","This HTML contains the source window and numeric costs. Keep it local and observe your data terms.");
+ }
+ put("privacy",sim?"합성 데이터만 포함 · 오프라인 실행":"실제 단면 포함 · 로컬 보관",sim?"Synthetic data only · Works offline":"Contains section data · Keep local");
+ put("hint","보정 화면을 누르거나 슬라이더를 움직이세요. 방향키로 열과 행을 조정할 수 있습니다. 행은 0.5픽셀 단위입니다.","Click the second view or use the sliders. Arrow keys adjust the mark in steps of one column or half a row.");
+ $("before").setAttribute("aria-label",$("left").textContent);$("after").setAttribute("aria-label",$("hint").textContent);
+ Array.from($("case").options).forEach((o,i)=>o.textContent=tr(...names[data[i].kind]));
+}
+function select(i){
+ d=data[i];j=d.j;placed=sim;alertKey="";pointer=null;
+ y=sim?d.mark:d.original[j];path=sim?pinPath(d,j,y):d.original;
+ if(sim&&!path.every((z,k)=>z===d.expected[k]))throw Error("Trace parity");
+ $("x").max=d.cost.length-1;$("truth").checked=false;$("hide").checked=false;$("full").checked=false;
+ scan=document.createElement("canvas");scan.width=d.pixels[0].length;scan.height=d.pixels.length;
+ const g=scan.getContext("2d"),raw=g.createImageData(scan.width,scan.height);
+ let u=0;for(const row of d.pixels)for(const z of row){
+   raw.data[u++]=7+z*.77;raw.data[u++]=19+z*.76;raw.data[u++]=24+z*.71;raw.data[u++]=255;
+ }
+ g.putImageData(raw,0,0);update();
+}
+function bounds(at){
+ const a=d.ends[0]/2+d.offset,b=d.ends[1]/2+d.offset,L=2*(at+1),R=2*(d.cost.length-at);
+ return [Math.max(d.offset,a-L,b-R),Math.min(d.offset+(d.cost[0].length-1)/2,a+L,b+R)];
+}
+function apply(at,row){
+ const [lo,hi]=bounds(at);
+ row=Math.round(row*2)/2;
+ if(row<lo||row>hi){alertKey="bad";update();return}
+ let q;try{q=pinPath(d,at,row)}catch(e){alertKey="bad";update();return}
+ path=q;j=at;y=row;placed=true;pointer=null;alertKey="";$("hide").checked=false;update();
+}
+function auto(){j=d.j;y=d.original[j];placed=false;path=d.original;pointer=null;alertKey="";update()}
+function chooseX(k,preserve=false){
+ const [lo,hi]=bounds(k);apply(k,Math.min(hi,Math.max(lo,preserve?y:path[k])));
+}
+function update(){
+ $("probe").disabled=!placed||!!alertKey;
+ $("jump").hidden=true;
+ put("probeLabel","표시한 위치가 한 픽셀 다르면?","What if your mark is one pixel off?");
+ put("probe","위아래 경로 비교","Test ±1 px");
+ put("probeResult","먼저 점을 찍고 두 경로를 비교하세요. 현재 선은 그대로 유지됩니다.","Place a mark, then compare both alternatives. Your current path stays in place.");
+ const n=d.cost.length,a=d.left.length,off=d.roi[1]+a;
+ const [lo,hi]=bounds(j);$("x").value=j;$("y").min=lo;$("y").max=hi;$("y").value=y;
+ $("xval").textContent=j+off;$("yval").textContent=(y+d.roi[0]).toFixed(1);
+ $("x").setAttribute("aria-valuetext",$("xval").textContent);$("y").setAttribute("aria-valuetext",$("yval").textContent);
+ $("undo").disabled=!placed;$("meta").textContent=scan.width+" × "+scan.height+" px · "+n+tr("열 공백"," missing columns");
+ let range=d.left.concat(d.right,d.original,path,d.truth||[]);
+ let top=Math.max(0,Math.floor(Math.min(...range))-10),bottom=Math.min(scan.height,Math.ceil(Math.max(...range))+11);
+ if($("full").checked){top=0;bottom=scan.height}
+ view={top,bottom};
+ if(sim){
+  const err=p=>(p.reduce((s,v,i)=>s+Math.abs(v-d.truth[i]),0)/n).toFixed(2);
+  $("metric1").value=tr("평균 오차 ","Mean error ")+err(d.original)+" px";
+  $("metric2").value=tr("평균 오차 ","Mean error ")+err(path)+" px";
+ }else{
+  $("metric1").value=d.flags.filter(Boolean).length+tr("열 검토 권장"," flagged columns");
+  $("metric2").value=tr("최대 이동 ","Max shift ")+Math.max(...path.map((v,i)=>Math.abs(v-d.original[i]))).toFixed(1)+" px";
+ }
+ if(alertKey)put("status","선택한 위치에 도달할 수 없습니다. 선에 가까운 행을 지정하세요.","Unreachable mark. Choose a row closer to the path.");
+ else if(placed)put("status","보정점 "+(off+j)+"열 · "+(y+d.roi[0]).toFixed(1)+"행   /   전체 경로를 확인하세요.","Marked column "+(off+j)+", row "+(y+d.roi[0]).toFixed(1)+". Check the full trace.");
+ else put("status","추천 열 "+(d.j+off)+" · 보정점 없음","Suggested column "+(d.j+off)+" · No correction applied");
+ draw();
+}
+function probeMark(){
+ if(!placed||alertKey)return;
+ const options=[];
+ for(const shift of [-1,1]){
+  try{options.push(pinPath(d,j,y+shift))}catch(err){if(!(err instanceof RangeError))throw err}
+ }
+ if(!options.length){
+  put("probeResult","두 방향 모두 점을 넣을 수 없습니다.","Neither displaced mark is reachable.");
+  return;
+ }
+ const shifts=path.map((v,i)=>Math.max(...options.map(alt=>Math.abs(alt[i]-v))));
+ const outside=shifts.map((v,i)=>i===j?-1:v);
+ const delta=Math.max(...outside),peak=outside.indexOf(delta),x=peak+d.left.length+d.roi[1];
+ const count=outside.filter(v=>v>=1).length;
+ const n=options.length;
+ put("probeResult",
+  "가능한 경로 "+n+"/2개 중 하나라도 현재 경로와 1픽셀 이상 차이 나는 열은 표시한 열을 빼고 "+count+"개입니다. 최대 이동 "+delta.toFixed(1)+"픽셀. 정확도와는 다른 수치입니다.",
+  n+" of 2 shifts feasible. Outside the mark, "+count+" columns move by at least 1 px in one or both alternatives. Largest movement "+delta.toFixed(1)+" px. This measures sensitivity, not accuracy.");
+ if(delta>0){
+  put("jump",x+"열 강조","Locate column "+x);
+  $("jump").hidden=false;
+  $("jump").onclick=()=>{pointer={x:peak+d.left.length,y:path[peak]};draw()};
+ }
+}
+$("probe").onclick=probeMark;
+function draw(){
+ if(!d)return;
+ const {top,bottom}=view,n=d.cost.length,l=d.left.length;
+ for(const id of ["before","after"]){
+  const edit=id==="after",c=$(id),g=c.getContext("2d"),b=c.getBoundingClientRect(),w=b.width,h=b.height;
+  if(w<1||h<1)continue;
+  let ratio=Math.min(3,window.devicePixelRatio||1);
+  c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);g.setTransform(c.width/w,0,0,c.height/h,0,0);
+  const X=i=>(i+.5)*w/scan.width,Y=k=>(k+.5-top)*h/(bottom-top);
+  g.imageSmoothingEnabled=true;g.drawImage(scan,0,top,scan.width,bottom-top,0,0,w,h);
+  g.fillStyle="#09252355";g.fillRect(0,0,X(l-.5),h);g.fillRect(X(l+n-.5),0,w,h);
+  if($("hide").checked)continue;
+  function line(q,a,color,dash=[],thick=2){
+   g.beginPath();q.forEach((v,i)=>g.lineTo(X(i+a),Y(v)));g.setLineDash(dash);g.lineJoin="round";g.lineCap="round";
+   g.strokeStyle="#081914b0";g.lineWidth=thick+2;g.stroke();g.strokeStyle=color;g.lineWidth=thick;g.stroke();g.setLineDash([]);
+  }
+  g.strokeStyle="#f3dfecbb";g.lineWidth=1.25;g.setLineDash([4,6]);g.beginPath();g.moveTo(X(d.j+l),0);g.lineTo(X(d.j+l),h);g.stroke();g.setLineDash([]);
+  line(d.left,0,"#f7f2ce");line(d.right,l+n,"#f7f2ce");
+  line([d.left.at(-1),...(edit?path:d.original),d.right[0]],l-1,edit?"#57f2d2":"#ffb06a",[],2.4);
+  if(sim&&$("truth").checked)line(d.truth,l,"#fff",[3,5],1.35);
+  if(edit&&placed){
+   g.beginPath();g.arc(X(l+j),Y(y),6,0,Math.PI*2);g.fillStyle="#083831";g.fill();g.strokeStyle="#70ffe1";g.lineWidth=2.5;g.stroke();
+   g.beginPath();g.arc(X(l+j),Y(y),1.8,0,Math.PI*2);g.fillStyle="white";g.fill();
+  }
+  if(pointer){
+   g.lineWidth=1;g.strokeStyle="#fff9";g.beginPath();g.moveTo(X(pointer.x),0);g.lineTo(X(pointer.x),h);g.stroke();
+   if(edit){
+    g.fillStyle="#102e2c";g.fillRect(5,5,130,23);g.font="13px Consolas, monospace";g.fillStyle="#fff";
+    g.fillText("x "+(pointer.x+d.roi[1])+"   y "+(pointer.y+d.roi[0]).toFixed(1),10,21);
+   }
+  }
+ }
+}
+function locationAt(e){
+ const b=$("after").getBoundingClientRect(),x=Math.floor((e.clientX-b.left)*scan.width/b.width);
+ const row=view.top+(e.clientY-b.top)*(view.bottom-view.top)/b.height-.5;
+ return {x,y:Math.round(row*2)/2};
+}
+function csvText(){
+ const rows=[Array.from(d.axes).concat("original_row","manual_pin","initial_review","verify_entire_trace").join(",")];
+ path.forEach((v,i)=>{
+   const xy={[d.plane[0]]:v+d.roi[0],[d.plane[1]]:d.roi[1]+d.left.length+i};
+   const crd=Array.from(d.axes,a=>xy[a]??d.index);
+   rows.push(crd.concat(d.original[i]+d.roi[0],Number(placed&&i===j),Number(d.flags[i]),1).join(","));
+ });return rows.join("\r\n")+"\r\n";
+}
+$("after").onclick=e=>{
+ const p=locationAt(e),at=p.x-d.left.length;
+ if(at<0||at>=d.cost.length){alertKey="outside";update();put("status","양쪽 고정 구간 사이를 선택하세요.","Choose a column between the two fixed flanks.");return}
+ apply(at,p.y);
+};
+$("after").onpointermove=e=>{if(e.pointerType==="mouse"){pointer=locationAt(e);draw()}};
+$("after").onpointerleave=()=>{pointer=null;draw()};
+$("after").onkeydown=e=>{
+ if(e.key==="Escape"){auto();return}
+ if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))return;
+ e.preventDefault();
+ if(e.key==="ArrowUp"||e.key==="ArrowDown")apply(j,y+(e.key==="ArrowUp"?-.5:.5));
+ else chooseX(Math.min(d.cost.length-1,Math.max(0,j+(e.key==="ArrowLeft"?-1:1))),true);
+};
+$("save").onclick=()=>{
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csvText()],{type:"text/csv;charset=utf-8"}));
+ a.download=(sim?"synthetic-":"local-")+"gap-trace.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};
+$("x").oninput=e=>chooseX(+e.target.value);
+$("y").oninput=e=>apply(j,+e.target.value);
+$("suggest").onclick=()=>chooseX(d.j);
+$("undo").onclick=auto;$("show").onclick=()=>apply(d.j,d.mark);
+$("lang").onclick=()=>{ko=!ko;words();update()};
+$("case").onchange=e=>select(+e.target.value);
+for(const k of ["truth","full","hide"])$(k).onchange=update;
+for(const id of ["case","show","gt"])$(id).hidden=!sim;
+if(sim)data.forEach((it,i)=>$("case").add(new Option(it.kind,i)));
+window.addEventListener("resize",draw);
+words();select(0);
+</script></body></html>

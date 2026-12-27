@@ -12,3 +12,7 @@ subset.json
 example-run/
 *.zarr/
 *.html
+trial-input/
+trial-hashes.json
+!review-template.html
+!Papyrus-One-Point.html

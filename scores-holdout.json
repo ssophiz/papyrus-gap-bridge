@@ -1,0 +1,200 @@
+{
+  "all": {
+    "cubes": 15,
+    "paths": 554,
+    "methods": {
+      "auto": {
+        "rest_mae": 0.7630915469184576,
+        "rest_on": 0.9978789595165678,
+        "full_mae": 0.8292456103113194,
+        "full_on": 0.996633799548718,
+        "jumps": 5,
+        "rejected": 0,
+        "rescued": 0,
+        "introduced": 0,
+        "better_cubes": 0,
+        "worse_cubes": 0
+      },
+      "middle": {
+        "rest_mae": 0.7141546095481907,
+        "rest_on": 0.9986377044769825,
+        "full_mae": 0.6839913608234467,
+        "full_on": 0.998390104837632,
+        "jumps": 4,
+        "rejected": 0,
+        "rescued": 1,
+        "introduced": 0,
+        "better_cubes": 14,
+        "worse_cubes": 1
+      },
+      "suggested": {
+        "rest_mae": 0.7253090075670632,
+        "rest_on": 0.9988855479643041,
+        "full_mae": 0.6820393628161663,
+        "full_on": 0.9987187678130712,
+        "jumps": 2,
+        "rejected": 0,
+        "rescued": 3,
+        "introduced": 0,
+        "better_cubes": 11,
+        "worse_cubes": 4
+      },
+      "up1": {
+        "rest_mae": 0.727377499522842,
+        "rest_on": 0.9989525027909842,
+        "full_mae": 0.7609647328421847,
+        "full_on": 0.9986845608486318,
+        "jumps": 2,
+        "rejected": 0,
+        "rescued": 3,
+        "introduced": 0,
+        "better_cubes": 12,
+        "worse_cubes": 3
+      },
+      "down1": {
+        "rest_mae": 0.7362569550514267,
+        "rest_on": 0.998771204290954,
+        "full_mae": 0.7681937473447262,
+        "full_on": 0.9986128954245902,
+        "jumps": 1,
+        "rejected": 0,
+        "rescued": 4,
+        "introduced": 0,
+        "better_cubes": 9,
+        "worse_cubes": 6
+      }
+    }
+  },
+  "28": {
+    "cubes": 15,
+    "paths": 311,
+    "methods": {
+      "auto": {
+        "rest_mae": 0.7082782101694559,
+        "rest_on": 0.9988571428571428,
+        "full_mae": 0.7888210752900194,
+        "full_on": 0.9974175170068027,
+        "jumps": 0,
+        "rejected": 0,
+        "rescued": 0,
+        "introduced": 0,
+        "better_cubes": 0,
+        "worse_cubes": 0
+      },
+      "middle": {
+        "rest_mae": 0.6568847549291181,
+        "rest_on": 0.9996986185269937,
+        "full_mae": 0.622515538220119,
+        "full_on": 0.9993548136645962,
+        "jumps": 0,
+        "rejected": 0,
+        "rescued": 0,
+        "introduced": 0,
+        "better_cubes": 13,
+        "worse_cubes": 2
+      },
+      "suggested": {
+        "rest_mae": 0.6743635892215435,
+        "rest_on": 0.9998596491228071,
+        "full_mae": 0.6262903069440336,
+        "full_on": 0.9994583333333333,
+        "jumps": 0,
+        "rejected": 0,
+        "rescued": 0,
+        "introduced": 0,
+        "better_cubes": 12,
+        "worse_cubes": 3
+      },
+      "up1": {
+        "rest_mae": 0.6749326639494575,
+        "rest_on": 1.0,
+        "full_mae": 0.7226693018995038,
+        "full_on": 0.9994583333333333,
+        "jumps": 0,
+        "rejected": 0,
+        "rescued": 0,
+        "introduced": 0,
+        "better_cubes": 11,
+        "worse_cubes": 4
+      },
+      "down1": {
+        "rest_mae": 0.6918901095305663,
+        "rest_on": 0.9996986185269937,
+        "full_mae": 0.7373439954484209,
+        "full_on": 0.9993548136645962,
+        "jumps": 0,
+        "rejected": 0,
+        "rescued": 0,
+        "introduced": 0,
+        "better_cubes": 7,
+        "worse_cubes": 8
+      }
+    }
+  },
+  "56": {
+    "cubes": 15,
+    "paths": 243,
+    "methods": {
+      "auto": {
+        "rest_mae": 0.8423083001497492,
+        "rest_on": 0.9963420947122811,
+        "full_mae": 0.8891921296296295,
+        "full_on": 0.9955631141345427,
+        "jumps": 5,
+        "rejected": 0,
+        "rescued": 0,
+        "introduced": 0,
+        "better_cubes": 0,
+        "worse_cubes": 0
+      },
+      "middle": {
+        "rest_mae": 0.7982811613969063,
+        "rest_on": 0.9969628019323671,
+        "full_mae": 0.7722946428571429,
+        "full_on": 0.997037037037037,
+        "jumps": 4,
+        "rejected": 0,
+        "rescued": 1,
+        "introduced": 0,
+        "better_cubes": 12,
+        "worse_cubes": 3
+      },
+      "suggested": {
+        "rest_mae": 0.7984393471067072,
+        "rest_on": 0.9973174143087186,
+        "full_mae": 0.7608811885865456,
+        "full_on": 0.9975978835978836,
+        "jumps": 2,
+        "rejected": 0,
+        "rescued": 3,
+        "introduced": 0,
+        "better_cubes": 11,
+        "worse_cubes": 4
+      },
+      "up1": {
+        "rest_mae": 0.8013714480151826,
+        "rest_on": 0.9973063722107202,
+        "full_mae": 0.8148695672713531,
+        "full_on": 0.9975411942554799,
+        "jumps": 2,
+        "rejected": 0,
+        "rescued": 3,
+        "introduced": 0,
+        "better_cubes": 10,
+        "worse_cubes": 5
+      },
+      "down1": {
+        "rest_mae": 0.8004529561609528,
+        "rest_on": 0.9972242137434684,
+        "full_mae": 0.8133757558578988,
+        "full_on": 0.9974656084656084,
+        "jumps": 1,
+        "rejected": 0,
+        "rescued": 4,
+        "introduced": 0,
+        "better_cubes": 13,
+        "worse_cubes": 2
+      }
+    }
+  }
+}
